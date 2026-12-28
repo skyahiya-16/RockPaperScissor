@@ -1,0 +1,658 @@
+/* =========================================
+   ROCK PAPER SCISSORS - MAIN STYLESHEET
+   Layout: choices on top; user, result and
+   computer output in one row underneath.
+========================================= */
+
+:root {
+    --page-bg: #151d35;
+    --panel-bg: rgba(255, 255, 255, 0.07);
+    --section-bg: rgba(255, 255, 255, 0.045);
+    --card-bg: #35415e;
+    --border: rgba(255, 255, 255, 0.15);
+    --text: #ffffff;
+    --muted: #aab5d0;
+    --cyan: #38bdf8;
+    --purple: #a855f7;
+    --danger: #e11d48;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #101426, #202b4a, #151d35);
+}
+
+.game-container {
+    width: 100%;
+    max-width: 1250px;
+    padding: 28px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(15px);
+}
+
+/* Header */
+.game-header {
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.game-header h1 {
+    margin-bottom: 8px;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    color: #60a5fa;
+    background: linear-gradient(90deg, #00d4ff, #818cf8, #c084fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.game-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Form layout */
+.game-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+/* Restart button */
+.restart-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.restart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 30px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff4b6e, var(--danger));
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.restart-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+}
+
+.restart-btn:active {
+    transform: scale(0.97);
+}
+
+.restart-btn:focus-visible,
+.choice-btn:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
+}
+
+/* Scoreboard */
+.scoreboard-section {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.scoreboard-section h2 {
+    margin-bottom: 15px;
+    color: var(--cyan);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.scoreboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.scoreboard-table th {
+    padding: 13px;
+    background: linear-gradient(135deg, #0891b2, #6366f1);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.scoreboard-table td {
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--card-bg);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+/* Player choices - always at the top */
+.player-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.player-section h2 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.player-section p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.choices {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    width: 100%;
+    gap: 15px;
+    margin-top: 16px;
+}
+
+.choice-btn {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    max-width: 250px;
+    padding: 12px;
+    border: 2px solid #515d78;
+    border-radius: 15px;
+    background: var(--card-bg);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.choice-btn img {
+    display: block;
+    width: 100%;
+    max-width: 110px;
+    height: 110px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.choice-btn:hover {
+    transform: translateY(-5px);
+    border-color: var(--cyan);
+    background: #405174;
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.2);
+}
+
+.choice-btn:hover img {
+    transform: scale(1.08);
+}
+
+/* Output row: user | result | computer */
+.game-output {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+}
+
+.user-section,
+.result-section,
+.computer-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    min-height: 230px;
+    padding: 20px 12px;
+    text-align: center;
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-output h2 {
+    margin-bottom: 18px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* User and computer choice cards */
+.user-choice,
+.computer-choice {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 155px;
+    min-height: 150px;
+    padding: 10px;
+    border-radius: 15px;
+    background: var(--card-bg);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.user-choice {
+    border: 2px solid var(--cyan);
+    animation: cardAppear 0.4s ease both;
+}
+
+.computer-choice {
+    border: 2px solid var(--purple);
+    animation: cardAppear 0.4s ease both;
+}
+
+.user-choice img,
+.computer-choice img {
+    display: block;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.user-choice img {
+    animation: handAppear 0.6s ease both;
+}
+
+.computer-choice img {
+    animation: handAppear 0.6s ease both;
+    transition: transform 0.35s ease;
+}
+
+.user-choice span,
+.computer-choice span {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.user-choice span {
+    color: var(--cyan);
+}
+
+.computer-choice span {
+    color: #c084fc;
+    transition: color 0.3s ease;
+}
+
+.user-choice:hover,
+.computer-choice:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 212, 255, 0.16);
+}
+
+.computer-choice:hover {
+    border-color: var(--cyan);
+}
+
+.computer-choice:hover img {
+    transform: scale(1.1) rotate(-4deg);
+}
+
+.computer-choice:hover span {
+    color: var(--cyan);
+}
+
+/* Result */
+.result-section {
+    gap: 12px;
+}
+
+.result-section h2 {
+    margin-bottom: 5px;
+}
+
+.result-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 75px;
+    padding: 18px 12px;
+    border-radius: 15px;
+    background: linear-gradient(120deg, #00c6ff, #7c3aed);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    overflow-wrap: anywhere;
+    box-shadow: 0 5px 25px rgba(0, 198, 255, 0.2);
+}
+
+/* Footer */
+.game-footer {
+    margin-top: 22px;
+    color: #8290ae;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Animations */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes handAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-15deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .game-container {
+        padding: 20px;
+    }
+
+    .game-output {
+        gap: 12px;
+    }
+
+    .user-section,
+    .result-section,
+    .computer-section {
+        padding: 15px 8px;
+    }
+
+    .game-output h2 {
+        font-size: 18px;
+    }
+
+    .result-text {
+        font-size: 18px;
+    }
+
+    .choice-btn img {
+        height: 90px;
+    }
+}
+
+/* Mobile: choices stay horizontal; output stacks */
+@media (max-width: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    .game-container {
+        padding: 18px 12px;
+    }
+
+    .game-header {
+        margin-bottom: 18px;
+    }
+
+    .game-form {
+        gap: 16px;
+    }
+
+    .player-section {
+        padding: 14px 8px;
+    }
+
+    .choices {
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .choice-btn {
+        gap: 6px;
+        padding: 8px 4px;
+        font-size: 13px;
+    }
+
+    .choice-btn img {
+        height: 70px;
+    }
+
+    .game-output {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .user-section,
+    .result-section,
+    .computer-section {
+        min-height: 190px;
+    }
+
+    .game-footer {
+        margin-top: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .game-header h1 {
+        font-size: 24px;
+    }
+
+    .choices {
+        gap: 5px;
+    }
+
+    .choice-btn {
+        padding: 7px 2px;
+        font-size: 11px;
+    }
+
+    .choice-btn img {
+        height: 58px;
+    }
+
+    .user-choice,
+    .computer-choice {
+        width: 140px;
+    }
+
+    .result-text {
+        font-size: 17px;
+    }
+}
+
+/* Compact desktop screens */
+@media (min-width: 651px) and (max-height: 700px) {
+    body {
+        align-items: flex-start;
+    }
+
+    .game-container {
+        padding: 18px 22px;
+    }
+
+    .game-header {
+        margin-bottom: 14px;
+    }
+
+    .game-form {
+        gap: 14px;
+    }
+
+    .player-section {
+        padding: 12px;
+    }
+
+    .choices {
+        margin-top: 10px;
+    }
+
+    .choice-btn img {
+        height: 75px;
+    }
+
+    .user-section,
+    .result-section,
+    .computer-section {
+        min-height: 190px;
+        padding: 12px;
+    }
+
+    .user-choice,
+    .computer-choice {
+        min-height: 125px;
+    }
+
+    .user-choice img,
+    .computer-choice img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .game-footer {
+        margin-top: 12px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* RESTART BUTTON */
+.restart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.restart-btn {
+    display: inline-flex;
+    width: auto;
+    padding: 12px 30px;
+
+    background: linear-gradient(135deg, #ff4b6e, #e11d48);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.restart-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+}
+
+/* SCOREBOARD */
+.scoreboard-section {
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 22px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.scoreboard-section h2 {
+    color: #38bdf8;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+/* SCORE TABLE */
+.scoreboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.scoreboard-table th {
+    padding: 14px;
+    background: linear-gradient(135deg,#0891b2,#6366f1);
+    color: white;
+    font-size: 16px;
+}
+
+.scoreboard-table td {
+    padding: 18px;
+    background: #35415e;
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+    border: 1px solid rgba(255,255,255,0.1);
+}

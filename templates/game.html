@@ -1,0 +1,125 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="{% static 'css/game.css' %}">
+</head>
+
+<body>
+
+<main class="game-container">
+    <header class="game-header">
+        <h1>Rock Paper Scissors</h1>
+        <p>Choose your move and challenge the computer!</p>
+    </header>
+
+
+    <form method="POST" class="game-form">
+        {% csrf_token %}
+      
+        <div class="restart-container">
+    <button type="submit"
+            name="action"
+            value="restart"
+            formaction="{% url 'restart' %}"
+            formmethod="POST"
+            class="restart-btn">
+        ↻ Restart Game
+    </button>
+</div>
+
+        <section class="scoreboard-section">
+
+    <h2>🏆 Score Board</h2>
+
+    <table class="scoreboard-table">
+        <thead>
+            <tr>
+                <th>You</th>
+                <th>Computer</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>{{ context.user_score }}</td>
+                <td>{{ context.computer_score }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+</section>
+
+
+        <section class="player-section">
+            <h2>Choose Your Move</h2>
+            <div class="choices">
+
+                <button type="submit" name="choice" value="Paper" class="choice-btn">
+                    <img src="{% static 'img/Paper_Left.png' %}" alt="Paper">
+                    <span>Paper</span>
+                </button>
+
+                <button type="submit" name="choice" value="Rock" class="choice-btn">
+                    <img src="{% static 'img/Rock_Left.png' %}" alt="Rock">
+                    <span>Rock</span>
+                </button>
+
+                <button type="submit" name="choice" value="Scissor" class="choice-btn">
+                    <img src="{% static 'img/Scissor_Left.png' %}" alt="Scissors">
+                    <span>Scissors</span>
+                </button>
+
+            </div>
+        </section>
+
+
+        <div class="game-output">
+            <section class="user-section">
+                <h2>Your Selected Move</h2>
+                <div class="user-choice">
+                    {% if context.user %}
+                        <img src="{% static context.user %}" alt="{{ context.user_image }}">
+                        <span>{{ context.user_image }}</span>
+                    {% else %}
+                        <span>Waiting for your move...</span>
+                    {% endif %}
+                </div>
+            </section>
+
+
+            <section class="result-section">
+                <h2>Game Result</h2>
+                <div class="result-text">
+                    {{ context.Result|default:"Make your move!" }}
+                </div>
+            </section>
+
+
+            <section class="computer-section">
+                <h2>Computer's Move</h2>
+                <div class="computer-choice">
+                    {% if context.computer %}
+                        <img src="{% static context.computer %}" alt="{{ context.computer_image }}">
+                        <span>{{ context.computer_image }}</span>
+                    {% else %}
+                        <span>Waiting...</span>
+                    {% endif %}
+                </div>
+            </section>
+        </div>
+    </form>
+
+
+    <footer class="game-footer">
+        <p>Rock Paper Scissors &copy; 2026</p>
+    </footer>
+</main>
+
+</body>
+</html>
